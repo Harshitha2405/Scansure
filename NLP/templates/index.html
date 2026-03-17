@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card Verification</title>
+    <style>
+        body {
+            background-color: #e0f7fa; /* Mild blue background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .floating-box {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;  /* Reduced padding */
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            width: 250px;  /* Reduced width to make it smaller */
+            text-align: center;
+        }
+
+        .floating-box h1 {
+            font-size: 20px;  /* Reduced font size */
+            margin-bottom: 15px;
+        }
+
+        .floating-box label {
+            font-weight: bold;
+        }
+
+        .floating-box input[type="text"],
+        .floating-box input[type="file"] {
+            width: 100%;
+            padding: 6px;  /* Reduced padding */
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .floating-box input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px;  /* Reduced padding */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .floating-box input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            background-color: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .error-blur {
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+        }
+
+        .message {
+            margin-top: 10px;
+            color: red;
+        }
+
+        .success {
+            margin-top: 10px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-box">
+        <h1>ID Card Verification</h1>
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" class="{% if 'Name' in mismatches %}error error-blur{% endif %}" required><br>
+
+            <label for="roll_no">Roll Number:</label>
+            <input type="text" id="roll_no" name="roll_no" class="{% if 'Roll No' in mismatches %}error error-blur{% endif %}" required><br>
+
+            <label for="course">Course:</label>
+            <input type="text" id="course" name="course" class="{% if 'Course' in mismatches %}error error-blur{% endif %}" required><br>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="text" id="dob" name="dob" class="{% if 'Date of Birth' in mismatches %}error error-blur{% endif %}" required><br>
+
+            <label for="father_name">Father's Name:</label>
+            <input type="text" id="father_name" name="father_name" class="{% if 'Father\'s Name' in mismatches %}error error-blur{% endif %}" required><br>
+
+            <label for="mother_name">Mother's Name:</label>
+            <input type="text" id="mother_name" name="mother_name" class="{% if 'Mother\'s Name' in mismatches %}error error-blur{% endif %}" required><br>
+
+            <label for="parent_no">Parent's Contact No:</label>
+            <input type="text" id="parent_no" name="parent_no" class="{% if 'Parent\'s Contact No' in mismatches %}error error-blur{% endif %}" required><br>
+
+            <label for="aadhaar_no">Aadhar Number:</label>
+            <input type="text" id="aadhaar_no" name="aadhaar_no" class="{% if 'Aadhaar Number' in mismatches %}error error-blur{% endif %}" required><br>
+
+            <label for="image">Upload ID Card Image:</label>
+            <input type="file" id="image" name="image" accept="image/*" required><br>
+
+            <input type="submit" value="Verify">
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul>
+                    {% for message in messages %}
+                        <li class="{% if 'VERIFIED!' in message %}success{% else %}message{% endif %}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
